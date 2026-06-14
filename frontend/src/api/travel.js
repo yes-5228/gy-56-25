@@ -6,4 +6,5 @@ export const travelApi = {
   getBookings: () => get("/bookings/"),
   getNotices: () => get("/notifications/"),
   createBooking: (payload) => post("/bookings/", payload),
+  generateWeatherNotice: (routeId) => post("/notifications/generate_weather/", { route: routeId }),
 };

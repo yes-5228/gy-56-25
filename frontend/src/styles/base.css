@@ -342,6 +342,70 @@ textarea {
   align-items: start;
 }
 
+.weather-gen-card {
+  background: #ffffff;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.weather-gen-card h3 {
+  margin: 0;
+}
+
+.weather-gen-card p {
+  margin: 0;
+  color: #65717f;
+}
+
+.gen-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.notice-body {
+  display: grid;
+  gap: 6px;
+}
+
+.weather-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.weather-tag {
+  border-radius: 999px;
+  background: #e7f2ef;
+  color: #0f766e;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.weather-detail span:not(.weather-tag) {
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.weather-advice {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.notice-meta {
+  color: #78909c;
+  font-size: 13px;
+}
+
 .notice-item span {
   color: #78909c;
   font-size: 13px;
@@ -377,7 +441,8 @@ textarea {
 
   .attraction-list article,
   .booking-list article,
-  .notice-item {
+  .notice-item,
+  .gen-row {
     grid-template-columns: 1fr;
   }
 }

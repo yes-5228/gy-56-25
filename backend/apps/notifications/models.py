@@ -24,3 +24,36 @@ class TravelNotice(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class WeatherReport(models.Model):
+    CONDITION_CHOICES = [
+        ("sunny", "晴天"),
+        ("cloudy", "多云"),
+        ("overcast", "阴天"),
+        ("light_rain", "小雨"),
+        ("heavy_rain", "大雨"),
+        ("thunderstorm", "雷暴"),
+        ("snow", "雪"),
+        ("fog", "雾"),
+        ("windy", "大风"),
+    ]
+
+    notice = models.OneToOneField(
+        TravelNotice, related_name="weather_report", on_delete=models.CASCADE
+    )
+    city = models.CharField("城市", max_length=50)
+    temperature_high = models.IntegerField("最高温度(℃)")
+    temperature_low = models.IntegerField("最低温度(℃)")
+    condition = models.CharField("天气状况", max_length=20, choices=CONDITION_CHOICES)
+    wind = models.CharField("风力", max_length=30)
+    humidity = models.IntegerField("湿度(%)")
+    uv_index = models.IntegerField("紫外线指数", default=0)
+    advice = models.TextField("出行建议")
+    fetched_at = models.DateTimeField("数据时间", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-fetched_at"]
+
+    def __str__(self):
+        return f"{self.city} 天气报告"
